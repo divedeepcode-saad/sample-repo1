@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Management App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        .delete-btn {
+            background: red;
+            padding: 5px 10px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Attendance Management</h2>
+
+    <input type="text" id="name" placeholder="Student Name">
+
+    <select id="status">
+        <option value="">Select Status</option>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+    </select>
+
+    <button onclick="addAttendance()">Add Attendance</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="attendanceList">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    let count = 0;
+
+    function addAttendance() {
+        const name = document.getElementById("name").value.trim();
+        const status = document.getElementById("status").value;
+
+        if (name === "" || status === "") {
+            alert("Please enter name and select status");
+            return;
+        }
+
+        count++;
+
+        const table = document.getElementById("attendanceList");
+        const row = table.insertRow();
+
+        row.innerHTML = `
+            <td>${count}</td>
+            <td>${name}</td>
+            <td>${status}</td>
+            <td><button class="delete-btn" onclick="deleteAttendance(this)">Delete</button></td>
+        `;
+
+        document.getElementById("name").value = "";
+        document.getElementById("status").value = "";
+    }
+
+    function deleteAttendance(btn) {
+        const row = btn.parentNode.parentNode;
+        row.remove();
+    }
+</script>
+
+</body>
+</html>
